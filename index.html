@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Gold Center — Fine Jewellery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96B;
+      --gold-pale: #F5E6B8;
+      --cream: #FAF7F2;
+      --dark: #1A1410;
+      --charcoal: #2E2820;
+      --warm-gray: #6B6158;
+      --silver: #C0C0C0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--dark);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── GRAIN OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.4;
+    }
+
+    /* ════════════════════════════════════════
+       NAV
+    ════════════════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 4rem;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      font-weight: 300;
+      letter-spacing: 0.16em;
+      color: var(--dark);
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .nav-logo span { color: var(--gold); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.5rem 1.2rem;
+      text-decoration: none;
+      transition: all 0.3s;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-cta:hover { background: var(--gold); color: var(--cream); }
+
+    /* Hamburger (mobile) */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+      background: none;
+      border: none;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: var(--dark);
+      transition: all 0.3s;
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--cream);
+      z-index: 190;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s;
+    }
+    .mobile-menu.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .mobile-menu a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 300;
+      letter-spacing: 0.08em;
+      color: var(--dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--gold); }
+    .mobile-menu-close {
+      position: absolute;
+      top: 1.4rem;
+      right: 1.6rem;
+      font-size: 1.8rem;
+      color: var(--warm-gray);
+      cursor: pointer;
+      background: none;
+      border: none;
+      line-height: 1;
+    }
+    .mobile-gold-line {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    /* ════════════════════════════════════════
+       HERO
+    ════════════════════════════════════════ */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 9rem 4rem 6rem 4rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      width: 36px;
+      height: 1px;
+      background: var(--gold);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.06;
+      color: var(--dark);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title em { font-style: italic; color: var(--gold); }
+
+    .hero-subtitle {
+      font-size: 0.85rem;
+      line-height: 1.8;
+      color: var(--warm-gray);
+      max-width: 380px;
+      margin-bottom: 2.8rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--cream);
+      padding: 0.85rem 2rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.3s;
+      font-family: 'Jost', sans-serif;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--charcoal); }
+
+    .btn-secondary {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--warm-gray);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.3s;
+    }
+    .btn-secondary:hover { color: var(--gold); }
+    .btn-secondary::after { content: '→'; font-size: 1rem; }
+
+    .hero-right {
+      position: relative;
+      background: var(--charcoal);
+      overflow: hidden;
+    }
+
+    .hero-image-placeholder {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hero-deco {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 60% 40%, rgba(201,168,76,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.06) 0%, transparent 50%);
+    }
+
+    .hero-deco-ring {
+      position: absolute;
+      border: 1px solid rgba(201,168,76,0.18);
+      border-radius: 50%;
+    }
+    .hero-deco-ring:nth-child(2) { width: 260px; height: 260px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-deco-ring:nth-child(3) { width: 400px; height: 400px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+    .hero-deco-ring:nth-child(4) { width: 550px; height: 550px; top: 50%; left: 50%; transform: translate(-50%,-50%); }
+
+    .hero-img-frame {
+      width: min(350px, 70%);
+      aspect-ratio: 7/7;
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      position: relative;
+      z-index: 2;
+      background: rgba(201,168,76,0.04);
+    }
+    .hero-img-frame::before,
+    .hero-img-frame::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-color: var(--gold);
+      border-style: solid;
+    }
+    .hero-img-frame::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+    .hero-img-frame::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+    .img-placeholder-icon {
+      width: 50px; height: 50px;
+      border: 1px solid rgba(201,168,76,0.5);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+    .img-placeholder-text {
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.5);
+    }
+
+    /* ════════════════════════════════════════
+       MARQUEE
+    ════════════════════════════════════════ */
+    .marquee-bar {
+      background: var(--dark);
+      padding: 0.85rem 0;
+      overflow: hidden;
+      border-top: 1px solid rgba(201,168,76,0.15);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 3.5rem;
+      animation: marquee 22s linear infinite;
+      white-space: nowrap;
+      width: max-content;
+    }
+
+    .marquee-track span {
+      font-size: 0.62rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-pale);
+    }
+    .marquee-track .dot { color: var(--gold); }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ════════════════════════════════════════
+       SECTION BASE
+    ════════════════════════════════════════ */
+    section { padding: 6rem 4rem; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      color: var(--dark);
+      line-height: 1.1;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+
+    .divider {
+      width: 56px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.4rem auto 0;
+    }
+
+    /* ════════════════════════════════════════
+       COLLECTIONS
+    ════════════════════════════════════════ */
+    .collections-grid {
+      display: grid;
+      /*grid-template-columns: repeat(4, 1fr);*/
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      background: rgba(201,168,76,0.15);
+    }
+
+    .collection-card {
+      background: var(--cream);
+      padding: 3rem 2rem;
+      text-align: center;
+      transition: background 0.4s;
+      cursor: default;
+    }
+    .collection-card:hover { background: var(--dark); }
+    .collection-card:hover .coll-name,
+    .collection-card:hover .coll-desc { color: var(--cream); }
+    .collection-card:hover .coll-icon { border-color: var(--gold); color: var(--gold); }
+
+    .coll-icon {
+      width: 60px; height: 60px;
+      border: 1px solid rgba(201,168,76,0.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.4rem;
+      font-size: 1.5rem;
+      color: var(--warm-gray);
+      transition: all 0.4s;
+    }
+
+    .coll-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+      transition: color 0.4s;
+    }
+
+    .coll-desc {
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      color: var(--warm-gray);
+      line-height: 1.7;
+      transition: color 0.4s;
+    }
+
+    /* ════════════════════════════════════════
+       NEW IN STOCK / TRENDING
+    ════════════════════════════════════════ */
+    .trending-section {
+      background: var(--dark);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .trending-section::before {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .trending-section .section-title { color: var(--cream); }
+
+    .trending-note {
+      text-align: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: rgba(201,168,76,0.55);
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .stock-banner {
+      text-align: center;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.25);
+      color: var(--gold-pale);
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.65rem 2rem;
+      margin: 0 auto 3.5rem;
+      display: table;
+    }
+
+    .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+
+    .product-card {
+      position: relative;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,168,76,0.15);
+      overflow: hidden;
+      transition: border-color 0.4s;
+    }
+    .product-card:hover { border-color: rgba(201,168,76,0.5); }
+
+    .product-card-badge {
+      position: absolute;
+      top: 1rem; left: 1rem;
+      background: var(--gold);
+      color: var(--dark);
+      font-size: 0.56rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      padding: 0.28rem 0.7rem;
+      z-index: 2;
+      font-weight: 400;
+    }
+
+    .product-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: #201c17;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .product-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .product-card:hover .product-photo img { transform: scale(1.04); }
+
+    .photo-placeholder-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.8rem;
+      pointer-events: none;
+    }
+    .photo-placeholder-inner .ph-icon {
+      width: 52px; height: 52px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      color: rgba(201,168,76,0.4);
+    }
+    .photo-placeholder-inner .ph-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(201,168,76,0.3);
+    }
+
+    .product-info { padding: 1.3rem 1.4rem 1.6rem; }
+
+    .product-category {
+      font-size: 0.58rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: var(--cream);
+      margin-bottom: 0.35rem;
+    }
+
+    .product-desc {
+      font-size: 0.72rem;
+      color: rgba(192,185,176,0.65);
+      line-height: 1.65;
+    }
+
+    /* ════════════════════════════════════════
+       ABOUT
+    ════════════════════════════════════════ */
+    .about-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      padding: 0;
+    }
+
+    .about-left {
+      background: var(--charcoal);
+      padding: 6rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-left .section-eyebrow { text-align: left; }
+
+    .about-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 3vw, 2.8rem);
+      font-weight: 300;
+      color: var(--cream);
+      line-height: 1.15;
+      margin-bottom: 1.6rem;
+    }
+    .about-title em { font-style: italic; color: var(--gold); }
+
+    .about-body {
+      font-size: 0.84rem;
+      line-height: 1.9;
+      color: rgba(192,185,176,0.72);
+      margin-bottom: 2.5rem;
+      max-width: 420px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(192,185,176,0.5);
+      margin-top: 0.3rem;
+    }
+
+    .about-right {
+      background: var(--gold-pale);
+      /*padding: 5rem 4rem;*/
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .store-image-placeholder {
+     /* width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4/5;*/
+     /* border: 1px solid rgba(201,168,76,0.4);
+      background: rgba(201,168,76,0.08);*/
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+    }
+    .store-image-placeholder .ph-icon { font-size: 2.2rem; color: rgba(201,168,76,0.5); }
+    .store-image-placeholder .ph-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(150,130,80,0.6);
+    }
+
+    /* ════════════════════════════════════════
+       LOCATION
+    ════════════════════════════════════════ */
+    .location-section { background: var(--cream); }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      background: rgba(201,168,76,0.12);
+      margin-top: 3.5rem;
+    }
+
+    .location-card {
+      background: var(--cream);
+      padding: 2.8rem 2.2rem;
+    }
+
+    .location-icon {
+      width: 46px; height: 46px;
+      border: 1px solid rgba(201,168,76,0.35);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      margin-bottom: 1.4rem;
+      color: var(--gold);
+    }
+
+    .location-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.7rem;
+    }
+
+    .location-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+
+    .location-sub {
+      font-size: 0.75rem;
+      color: var(--warm-gray);
+      margin-top: 0.5rem;
+      line-height: 1.7;
+    }
+
+    .map-placeholder {
+      margin-top: 3rem;
+      width: 100%;
+      height: 280px;
+      background: #E8E3D8;
+      border: 1px solid rgba(201,168,76,0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(201,168,76,0.06) 0px, rgba(201,168,76,0.06) 1px, transparent 1px, transparent 40px),
+        repeating-linear-gradient(90deg, rgba(201,168,76,0.06) 0px, rgba(201,168,76,0.06) 1px, transparent 1px, transparent 40px);
+    }
+    .map-pin { font-size: 2.2rem; color: var(--gold); position: relative; z-index: 2; }
+    .map-text { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm-gray); position: relative; z-index: 2; }
+    .map-hint { font-size: 0.62rem; color: rgba(107,97,88,0.5); position: relative; z-index: 2; font-style: italic; }
+
+    /* ════════════════════════════════════════
+       FOOTER
+    ════════════════════════════════════════ */
+    footer {
+      background: var(--dark);
+      padding: 4rem 4rem 2.5rem;
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .footer-brand-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .footer-brand-name span { color: var(--gold); }
+
+    .footer-tagline {
+      font-size: 0.75rem;
+      color: rgba(192,185,176,0.5);
+      line-height: 1.8;
+      max-width: 280px;
+    }
+
+    .footer-col-title {
+      font-size: 0.6rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.3rem;
+    }
+
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 0.7rem; }
+    .footer-links a {
+      font-size: 0.77rem;
+      color: rgba(192,185,176,0.5);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 0.66rem;
+      color: rgba(192,185,176,0.3);
+      letter-spacing: 0.07em;
+    }
+
+    .footer-gold-line {
+      width: 70px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      flex-shrink: 0;
+    }
+
+    /* ════════════════════════════════════════
+       ANIMATIONS
+    ════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-left > * { animation: fadeUp 0.9s ease both; }
+    .hero-left > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-left > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-left > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-left > *:nth-child(4) { animation-delay: 0.55s; }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE — TABLET (≤1024px)
+    ════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      nav { padding: 1.1rem 2.5rem; }
+      .nav-links { display: none; }
+      .nav-cta { display: none; }
+      .nav-hamburger { display: flex; }
+
+      section { padding: 5rem 2.5rem; }
+
+      /* Hero: stack vertically */
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left {
+        padding: 8rem 2.5rem 4rem;
+        text-align: center;
+        align-items: center;
+      }
+      .hero-eyebrow { justify-content: center; }
+      .hero-subtitle { max-width: 100%; }
+      .hero-actions { justify-content: center; }
+      .hero-right {
+        min-height: 340px;
+        display: flex;
+      }
+
+      /* Collections: 2 col */
+      .collections-grid { grid-template-columns: repeat(2, 1fr); }
+
+      /* Trending: 2 col */
+      .trending-grid { grid-template-columns: repeat(2, 1fr); gap: 1.4rem; }
+
+      /* About: stack */
+      .about-section { grid-template-columns: 1fr; }
+      .about-left { padding: 4rem 2.5rem; }
+      .about-left .about-body { max-width: 100%; }
+      .about-right { padding: 3rem 2.5rem; }
+      .store-image-placeholder { max-width: 340px; aspect-ratio: 16/9; }
+
+      /* Location: 1 col */
+      .location-grid { grid-template-columns: 1fr; }
+
+      /* Footer */
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+      footer { padding: 3rem 2.5rem 2rem; }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE — MOBILE (≤640px)
+    ════════════════════════════════════════ */
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.2rem; }
+
+      .nav-logo { font-size: 1.45rem; }
+
+      section { padding: 4rem 1.2rem; }
+
+      .hero-left { padding: 7rem 1.2rem 3rem; }
+
+      .hero-title { font-size: clamp(2.4rem, 9vw, 3.2rem); }
+
+      .hero-subtitle { font-size: 0.82rem; }
+
+      .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+      }
+      .btn-primary { text-align: center; }
+      .btn-secondary { justify-content: center; }
+
+      .hero-right { min-height: 280px; }
+
+      .hero-img-frame { width: min(200px, 65%); }
+
+      /* Collections: 1 col on small mobile */
+      .collections-grid { grid-template-columns: 1fr; }
+      .collection-card { padding: 2rem 1.5rem; }
+
+      /* Trending: 1 col */
+      .trending-grid { grid-template-columns: 1fr; gap: 1.2rem; }
+
+      .section-title { font-size: clamp(1.8rem, 7vw, 2.4rem); }
+
+      .about-stats { gap: 1.8rem; }
+      .stat-num { font-size: 2rem; }
+
+      .store-image-placeholder { aspect-ratio: 4/3; }
+
+      .location-card { padding: 2rem 1.5rem; }
+
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      footer { padding: 3rem 1.2rem 2rem; }
+      .footer-bottom { justify-content: center; flex-direction: column; text-align: center; }
+      .footer-gold-line { display: none; }
+
+      .stock-banner { font-size: 0.6rem; padding: 0.6rem 1rem; }
+
+      .map-placeholder { height: 220px; }
+
+      .mobile-menu a { font-size: 1.85rem; }
+    }
+
+    /* ════════════════════════════════════════
+       RESPONSIVE — VERY SMALL (≤380px)
+    ════════════════════════════════════════ */
+    @media (max-width: 380px) {
+      .nav-logo { font-size: 1.25rem; }
+      .hero-title { font-size: 2.2rem; }
+      section { padding: 3.5rem 1rem; }
+      .hero-left { padding: 6.5rem 1rem 3rem; }
+      footer { padding: 2.5rem 1rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ MOBILE MENU ═══════════ -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">✕</button>
+    <div class="mobile-gold-line"></div>
+    <a href="#collections" onclick="closeMobileMenu()">Collections</a>
+   <!-- <a href="#new-in" onclick="closeMobileMenu()">New In</a>-->
+    <a href="#about" onclick="closeMobileMenu()">About</a>
+    <a href="#visit" onclick="closeMobileMenu()">Visit Us</a>
+    <div class="mobile-gold-line"></div>
+  </div>
+
+  <!-- ═══════════ NAV ═══════════ -->
+  <nav>
+    <a class="nav-logo" href="#"><span>G</span>OLD CENTER</a>
+    <ul class="nav-links">
+      <li><a href="#collections">Collections</a></li>
+      <!--<li><a href="#new-in">New In</a></li>-->
+      <li><a href="#about">About</a></li>
+      <li><a href="#visit">Visit Us</a></li>
+    </ul>
+    <a class="nav-cta" href="#visit">Find Our Store</a>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <section class="hero" id="home" style="padding:0;">
+    <div class="hero-left">
+      <!--<div class="hero-eyebrow">Fine Jewellery Since 1998</div>-->
+      <h1 class="hero-title">
+        Where Every<br>Piece Tells a<br><em>Story</em>
+      </h1>
+      <p class="hero-subtitle">
+        10K-14K Gold, Diamond & Diamond Watches. <br /> 
+          Find the piece that's meant for you.<br />
+          We do layaway & jewelry repair!
+
+      </p>
+      <div class="hero-actions">
+        <a href="#collections" class="btn-primary">Explore Collections</a>
+        <a href="#visit" class="btn-secondary">Visit Our Store</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-image-placeholder">
+        <div class="hero-deco"></div>
+        <div class="hero-deco-ring"></div>
+        <div class="hero-deco-ring"></div>
+        <div class="hero-deco-ring"></div>
+        <!-- ★ REPLACE: swap the frame below with <img src="your-hero.jpg" style="width:100%;height:100%;object-fit:cover;"> -->
+        <div class="hero-img-frame">
+           <!-- <div class="img-placeholder-icon">💎</div>-->
+            <img src="Img/Hero.webp" alt="Store" style="width:100%">
+
+           <!-- <div class="img-placeholder-text">Hero Photo Here</div>-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════ MARQUEE ═══════════ -->
+  <div class="marquee-bar">
+      <div class="marquee-track">
+          <span>Gold</span><span class="dot">✦</span>
+          <span>Diamond</span><span class="dot">✦</span>
+          <span>Diamond Watches</span><span class="dot">✦</span>
+          <span>Layaway & Jewelry Repair</span><span class="dot">✦</span>
+          <span>Gold</span><span class="dot">✦</span>
+          <span>Diamond</span><span class="dot">✦</span>
+          <span>Diamond Watches</span><span class="dot">✦</span>
+          <span>Layaway & Jewelry Repair</span><span class="dot">✦</span>
+          <span>Gold</span><span class="dot">✦</span>
+          <span>Diamond</span><span class="dot">✦</span>
+          <span>Diamond Watches</span><span class="dot">✦</span>
+          <span>Layaway & Jewelry Repair</span><span class="dot">✦</span>
+      </div>
+  </div>
+
+
+  <!-- ═══════════ COLLECTIONS ═══════════ -->
+  <section id="collections">
+    <div class="section-header">
+      <div class="section-eyebrow">What We Carry</div>
+      <h2 class="section-title">Our <em>Collections</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="collections-grid">
+      <div class="collection-card">
+        <div class="coll-icon">🏅</div>
+        <div class="coll-name">Gold</div>
+        <p class="coll-desc">10K-14K Gold.<br /> Classic and contemporary designs crafted to last generations.</p>
+      </div>
+      <div class="collection-card">
+        <div class="coll-icon">💎</div>
+        <div class="coll-name">Diamond</div>
+        <p class="coll-desc">Every diamond carefully selected for brilliance and clarity.</p>
+      </div>
+      <div class="collection-card">
+          <div class="coll-icon">⌚</div>
+        <div class="coll-name">Diamond Watches</div>
+        <p class="coll-desc">Elegant and classy diamond watches.</p>
+      </div>
+      <!--<div class="collection-card">
+        <div class="coll-icon">✨</div>
+        <div class="coll-name">Artificial</div>
+        <p class="coll-desc">Fashionable, trend-led artificial jewellery perfect for daily wear, occasions, and gifting. Beautiful without compromise.</p>
+      </div>-->
+    </div>
+  </section>
+
+
+  <!-- ═══════════ NEW IN STOCK ═══════════ -->
+  <!--<section class="trending-section" id="new-in">
+    <div class="section-header">
+      <div class="section-eyebrow">Just Arrived</div>
+      <h2 class="section-title">New <em>In Stock</em></h2>
+      <div class="divider"></div>-->
+      <!-- ★ UPDATE this line whenever you receive new stock -->
+     <!-- <p class="trending-note">Last updated: June 2025 — Visit us to see all new arrivals in person</p>-->
+    <!--</div>-->
+
+    <!-- ★ UPDATE this banner text as needed -->
+    <!--<div class="stock-banner">✦ &nbsp; Fresh stock just arrived — Limited pieces available &nbsp; ✦</div>
+
+    <div class="trending-grid">-->
+
+      <!-- ★ PRODUCT CARD 1 — Edit name, category, description & add your photo -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">New In</div>
+        <div class="product-photo">-->
+          <!--
+            ★ TO ADD YOUR PHOTO — remove the div below and replace with:
+            <img src="your-image.jpg" alt="Product name">
+          -->
+          <!--<div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Gold · 22K</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Elegant hand-crafted gold bangle with intricate filigree detailing.</p>
+        </div>
+      </div>-->
+
+      <!-- ★ PRODUCT CARD 2 -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">Trending</div>
+        <div class="product-photo">
+          <div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Diamond</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Certified solitaire ring, 0.5ct round brilliant in 18K white gold.</p>
+        </div>
+      </div>-->
+
+      <!-- ★ PRODUCT CARD 3 -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">New In</div>
+        <div class="product-photo">
+          <div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Silver</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Sterling silver layered chain necklace with floral charm pendant.</p>
+        </div>
+      </div>-->
+
+      <!-- ★ PRODUCT CARD 4 -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">Popular</div>
+        <div class="product-photo">
+          <div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Artificial</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Oxidised fashion earrings with kundan stone work — perfect for occasions.</p>
+        </div>
+      </div>-->
+
+      <!-- ★ PRODUCT CARD 5 -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">New In</div>
+        <div class="product-photo">
+          <div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Gold · 18K</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Minimalist gold stacking rings, sold individually or as a set of three.</p>
+        </div>
+      </div>-->
+
+      <!-- ★ PRODUCT CARD 6 -->
+      <!--<div class="product-card">
+        <div class="product-card-badge">Trending</div>
+        <div class="product-photo">
+          <div class="photo-placeholder-inner">
+            <div class="ph-icon">📷</div>
+            <div class="ph-label">Add Product Photo</div>
+          </div>
+        </div>
+        <div class="product-info">
+          <div class="product-category">Diamond · Silver</div>
+          <div class="product-name">Product Name Here</div>
+          <p class="product-desc">Brief description — e.g. Diamond accent tennis bracelet in 925 sterling silver.</p>
+        </div>
+      </div>
+
+    </div>--><!-- /trending-grid -->
+  <!--</section>-->
+
+
+  <!-- ═══════════ ABOUT ═══════════ -->
+  <div class="about-section" id="about">
+    <div class="about-left">
+      <div class="section-eyebrow">Our Story</div>
+      <h2 class="about-title">A Store Built on<br><em>Trust &amp; Beauty</em></h2>
+      <p class="about-body">
+        Gold Center has been the destination for those who 
+        understand that jewellery is more than adornment, it's memory, celebration, 
+        and love made tangible. Every piece in our store has been hand-selected by 
+        our team for quality, craftsmanship, and timeless appeal.
+        <br><br>
+        We are a physical store proudly serving our community. Come in, try pieces on, 
+        and let our knowledgeable staff guide you to the perfect find.
+      </p>
+      <!--<div class="about-stats">
+        <div>
+          <div class="stat-num">25+</div>
+          <div class="stat-label">Years in Business</div>
+        </div>
+        <div>
+          <div class="stat-num">4</div>
+          <div class="stat-label">Collections</div>
+        </div>
+        <div>
+          <div class="stat-num">1000+</div>
+          <div class="stat-label">Happy Clients</div>
+        </div>
+      </div>-->
+    </div>
+    <div class="about-right">
+      <!-- ★ Replace with your store interior / team photo -->
+        <div class="store-image-placeholder">
+            <img src="Img/Store.webp" alt="Store" style="width:100%">
+
+            <!--<div class="ph-icon">🏪</div>-->
+            <!--<div class="ph-label">Store Interior Photo</div>-->
+        </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════ VISIT US / LOCATION ═══════════ -->
+  <section id="visit" class="location-section">
+      <div class="section-header">
+          <div class="section-eyebrow">In-Store Only</div>
+          <h2 class="section-title">Come <em>Visit Us</em></h2>
+          <div class="divider"></div>
+      </div>
+
+      <div class="location-grid">
+          <div class="location-card">
+              <div class="location-icon">📍</div>
+              <div class="location-label">Our Address</div>
+              <!-- ★ UPDATE with your real address -->
+              <div class="location-value">
+                  5725 Johnston St k-1, across Foot Locker, Acadiana Mall
+              </div>
+              <p class="location-sub">Lafayette, Louisiana — 70503</p>
+          </div>
+
+          <div class="location-card">
+              <div class="location-icon">🕐</div>
+              <div class="location-label">Opening Hours</div>
+              <!-- ★ UPDATE with your real hours -->
+              <div class="location-value">Mon – Sat</div>
+              <p class="location-sub">
+                  10:00 AM – 7:00 PM<br>
+                  <!--<em style="color:var(--gold);font-size:0.72rem;">Closed on Public Holidays</em>-->
+              </p>
+              <div class="location-value">Sun</div>
+              <p class="location-sub">
+                  12:00 AM – 6:00 PM<br>
+                  <!--<em style="color:var(--gold);font-size:0.72rem;">Closed on Public Holidays</em>-->
+              </p>
+          </div>
+
+          <div class="location-card">
+              <div class="location-icon">📞</div>
+              <div class="location-label">Get in Touch</div>
+              <!-- ★ UPDATE with your real contact details -->
+              <div class="location-value">+1 (337) 983-0135</div>
+              <p class="location-sub">
+                  <!--goldcenter@email.com<br>-->
+                  WhatsApp available<br>
+                  Walk-ins always welcome
+              </p>
+          </div>
+      </div>
+
+      <!-- ★ OPTIONAL: Replace this div with a Google Maps embed <iframe> -->
+      <!--<div class="map-placeholder">-->
+          <!--<div class="map-pin">📍</div>-->
+          <!-- <div class="map-text">5725 Johnston St k1, Lafayette, Louisiana — 70503</div>-->
+          <!--<div class="map-hint">Replace this block with a Google Maps embed for your address</div>-->
+          <!--<a class="map-hint" href="https://maps.app.goo.gl/Ez562vSWsiQ1mjrz6" target="_blank"><div class="map-text">Gold Center Jewellery — Find Us Here</div></a>-->
+      <!--</div>-->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3449.338510719039!2d-92.07547102453742!3d30.170322774860498!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86249e721cede08d%3A0xe0473715c93ffa9d!2sGold%20Center%20LA!5e0!3m2!1sen!2sus!4v1776900591357!5m2!1sen!2sus" width="100%" height="150%" style="border: 0; height: 300px; padding-top:20px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+
+  </section>
+
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name"><span>G</span>OLD CENTER</div>
+        <p class="footer-tagline">
+          Fine jewellery in gold, diamond. 
+          A physical store dedicated to beauty, trust, and lasting craftsmanship.
+        </p>
+      </div>
+      <div>
+        <div class="footer-col-title">Collections</div>
+        <ul class="footer-links">
+          <li><a href="#collections">Gold Jewellery</a></li>
+          <li><a href="#collections">Diamond</a></li>
+          <li><a href="#collections">Diamond Watches</a></li>
+          <!--<li><a href="#collections">Artificial &amp; Fashion</a></li>-->
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Visit Us</div>
+        <ul class="footer-links">
+          <li><a href="#visit">Store Location</a></li>
+          <li><a href="#visit">Opening Hours</a></li>
+          <li><a href="#visit">Contact Us</a></li>
+          <!--<li><a href="#new-in">New Arrivals</a></li>-->
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-gold-line"></div>
+      <p class="footer-copy">© 2026 Gold Center Jewellery. All rights reserved.</p>
+      <div class="footer-gold-line" style="background: linear-gradient(90deg, transparent, var(--gold));"></div>
+    </div>
+  </footer>
+
+
+  <!-- ═══════════ MOBILE MENU SCRIPT ═══════════ -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const menuClose  = document.getElementById('menuClose');
+
+    function openMobileMenu() {
+      mobileMenu.style.display = 'flex';
+      requestAnimationFrame(() => mobileMenu.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+      setTimeout(() => { mobileMenu.style.display = 'none'; }, 350);
+    }
+
+    hamburger.addEventListener('click', openMobileMenu);
+    menuClose.addEventListener('click', closeMobileMenu);
+
+    // Close on outside click
+    mobileMenu.addEventListener('click', (e) => {
+      if (e.target === mobileMenu) closeMobileMenu();
+    });
+  </script>
+
+</body>
+</html>
